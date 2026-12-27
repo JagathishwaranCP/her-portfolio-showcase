@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site wording lives in `src/lib/site-content.ts`; pages read from it. Why: one place to update copy.
+- Each nav section is its own route with shared header/footer in `__root.tsx`. Why: crawlable pages and share cards.
+- Contact form submits through `src/lib/contact.functions.ts`: stores in `contact_submissions`, then `notifyOwner`. Why: no verified email domain yet.
