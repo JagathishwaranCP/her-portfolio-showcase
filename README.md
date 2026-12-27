@@ -1,23 +1,10 @@
 # Her Portfolio Showcase
 
-1Profile (about her)2Expertise (skills and expertise)3Courses (youtube course with thumbinal in the sections)4Achievements(credits , achivements)5Contact (form will connect with mail )
-
-
 build a website with modern tech and make it static and professional and clean
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9b4884ae-4a47-4ac4-8ab6-bae9ae78995d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
@@ -25,3 +12,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Contact form
+
+Configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env`. Database migrations use `DATABASE_URL`.
+
+Contact messages are stored in the `contact_submissions` table. To also send email notifications through Resend, set `RESEND_API_KEY`, `CONTACT_EMAIL_FROM`, and `CONTACT_EMAIL_TO` on the server.
+
+## Course administration
+
+Open `/admin` on the local site and create an admin password on your first visit. You can then add, edit and delete courses, including their YouTube links and details.
+
+Courses and the hashed admin password are stored in `.local-data/`. Set `COURSE_STORAGE_DIR` to use another persistent directory. When deploying, use a Node server with persistent storage and optionally set `ADMIN_PASSWORD` to define the admin password through the environment.

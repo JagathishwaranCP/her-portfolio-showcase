@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { notifyOwner } from "@lovable.dev/email-js";
 
 import { contactSchema } from "./contact-schema";
 
@@ -17,14 +16,33 @@ export const submitContact = createServerFn({ method: "POST" })
       return { ok: false as const };
     }
     if (trap) return { ok: true as const }; // a bot: stored, not emailed
-    const result = await notifyOwner(
-      {
-        subject: "New message from your website contact form",
-        text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(none)"}\n\n${message}`,
-        replyTo: email,
-      },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `contact-${id}` },
-    );
-    console.log("owner notification", JSON.stringify(result));
+
+    const apiKey = process.env["RESEND_API_KEY"];
+    const from = process.env["CONTACT_EMAIL_FROM"];
+    const to = process.env["CONTACT_EMAIL_TO"];
+    if (apiKey && from && to) {
+      try {
+        const response = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": `contact-${id}`,
+          },
+          body: JSON.stringify({
+            from,
+            to: [to],
+            reply_to: email,
+            subject: "New message from your website contact form",
+            text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "(none)"}\n\n${message}`,
+          }),
+        });
+        if (!response.ok) {
+          console.error("owner notification failed", response.status);
+        }
+      } catch (notificationError) {
+        console.error("owner notification failed", notificationError);
+      }
+    }
     return { ok: true as const };
   });
