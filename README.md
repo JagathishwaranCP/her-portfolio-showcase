@@ -13,6 +13,12 @@ npm i
 npm run dev
 ```
 
+## Netlify deployment
+
+`netlify.toml` configures the build command and publishes `dist`. On Netlify, Nitro builds a server function to render pages and handle the contact form. Local builds continue to produce a Node server in `.output/`.
+
+Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Netlify's environment variables for the contact form. Netlify functions do not have persistent local storage, so the deployed site displays the default courses from `src/lib/site-content.ts`; saving courses through `/admin` requires a Node server with persistent storage.
+
 ## Resume
 
 Set `resumeContent.url` in `src/lib/site-content.ts` to the Google Drive or Google Docs sharing link for the resume. Share the file with "Anyone with the link" as a viewer. The home page **Resume** button opens a preview with a download option.
