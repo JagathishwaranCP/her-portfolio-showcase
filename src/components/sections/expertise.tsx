@@ -11,7 +11,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { expertise, expertiseDetails, sectionContent, expertiseDetailsContent as text } from "@/lib/site-content";
+import {
+  expertise,
+  expertiseDetails,
+  sectionContent,
+  expertiseDetailsContent as text,
+} from "@/lib/site-content";
 
 export function ExpertiseSection() {
   const [selected, setSelected] = useState<number | null>(null);
@@ -76,6 +81,7 @@ export function ExpertiseSection() {
         {area && details && (
           <DialogContent
             fullscreen
+            className="dialog-narrow"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               if (!navigatingToContact.current) triggerRef.current?.focus({ preventScroll: true });

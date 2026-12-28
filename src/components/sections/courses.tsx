@@ -13,7 +13,13 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { courseVideoLink } from "@/lib/course-schema";
-import { adminContent, coursesContent, courseVideoContent, site, type Course } from "@/lib/site-content";
+import {
+  adminContent,
+  coursesContent,
+  courseVideoContent,
+  site,
+  type Course,
+} from "@/lib/site-content";
 import { getYouTubeVideo } from "@/lib/youtube";
 
 function CourseCard({ course, index }: { course: Course; index: number }) {
@@ -60,9 +66,9 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
           </button>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="course-card-body flex flex-1 flex-col p-5">
         {(course.level || course.lessons) && (
-          <div className="mb-3 flex flex-wrap gap-2 text-xs font-medium">
+          <div className="course-card-badges mb-3 flex flex-wrap content-start gap-2 text-xs font-medium">
             {course.level && (
               <span className="rounded-full bg-primary-soft px-2.5 py-1 text-accent-foreground">
                 {course.level}
@@ -76,15 +82,15 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
           </div>
         )}
         <h3 className="text-xl font-medium break-words text-foreground">{course.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed break-words whitespace-pre-line text-muted-foreground">
+        <p className="course-card-description mt-2 text-sm leading-relaxed break-words whitespace-pre-line text-muted-foreground">
           {course.description}
         </p>
         {unavailable && !video && (
-          <p role="status" className="mt-2 text-sm text-muted-foreground">
+          <p role="status" className="course-card-unavailable mt-2 text-sm text-muted-foreground">
             {courseVideoContent.unavailable}
           </p>
         )}
-        <div className="mt-auto pt-4">
+        <div className="course-card-actions mt-auto pt-4">
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline" className="w-full rounded-full">
@@ -104,7 +110,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
               {videos.length === 0 ? (
                 <p className="text-sm text-muted-foreground">{courseVideoContent.noVideos}</p>
               ) : (
-                <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ol className="course-dialog-grid course-dialog-videos grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {videos.map((item, videoIndex) => {
                     const lesson: Course = {
                       title: item.title,
@@ -130,7 +136,7 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
                                 <Play className="size-4 fill-current" />
                               </span>
                             </div>
-                            <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
+                            <div className="course-video-body flex min-w-0 flex-1 flex-col gap-2 p-4">
                               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                                 <span>
                                   {courseVideoContent.video} {videoIndex + 1}
@@ -202,7 +208,7 @@ export function CoursesSection({ courses }: { courses: Course[] }) {
                   </DialogTitle>
                   <DialogDescription>{coursesContent.listDescription}</DialogDescription>
                 </DialogHeader>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="course-dialog-grid course-dialog-list grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {courses.map((course, index) => (
                     <CourseCard
                       key={course.id ?? `${course.title}-${index}`}
