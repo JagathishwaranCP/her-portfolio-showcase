@@ -1,4 +1,4 @@
-import { ExternalLink, Play } from "lucide-react";
+import { ExternalLink, GraduationCap, Play } from "lucide-react";
 import { useState } from "react";
 
 import { CourseThumbnail } from "@/components/course-thumbnail";
@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { courseVideoLink } from "@/lib/course-schema";
-import { adminContent, courseVideoContent, site, type Course } from "@/lib/site-content";
+import { adminContent, coursesContent, courseVideoContent, site, type Course } from "@/lib/site-content";
 import { getYouTubeVideo } from "@/lib/youtube";
 
 function CourseCard({ course, index }: { course: Course; index: number }) {
@@ -170,15 +170,15 @@ function CourseCard({ course, index }: { course: Course; index: number }) {
 export function CoursesSection({ courses }: { courses: Course[] }) {
   return (
     <>
-      <PageIntro eyebrow="Courses" title="Learn with her on YouTube.">
-        Complete video courses, free to watch, organised so you always know what to learn next.
+      <PageIntro eyebrow={coursesContent.eyebrow} title={coursesContent.title}>
+        {coursesContent.description}
       </PageIntro>
       <section className="mx-auto max-w-6xl px-5 pb-8 md:pb-10">
         {courses.length === 0 && (
           <p className="text-muted-foreground">{adminContent.publicEmpty}</p>
         )}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {courses.map((course, index) => (
+          {courses.slice(0, 6).map((course, index) => (
             <CourseCard
               key={course.id ?? `${course.title}-${index}`}
               course={course}
@@ -186,11 +186,40 @@ export function CoursesSection({ courses }: { courses: Course[] }) {
             />
           ))}
         </div>
+        {courses.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="rounded-full">
+                  <GraduationCap />
+                  {coursesContent.fullCourses} ({courses.length})
+                </Button>
+              </DialogTrigger>
+              <DialogContent fullscreen>
+                <DialogHeader className="pr-6 text-left">
+                  <DialogTitle className="font-display text-2xl">
+                    {coursesContent.listTitle}
+                  </DialogTitle>
+                  <DialogDescription>{coursesContent.listDescription}</DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {courses.map((course, index) => (
+                    <CourseCard
+                      key={course.id ?? `${course.title}-${index}`}
+                      course={course}
+                      index={index}
+                    />
+                  ))}
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+        )}
         {site.youtubeUrl ? (
           <div className="mt-6 text-center">
             <Button asChild size="lg" className="h-12 rounded-full px-7 text-base">
               <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">
-                Visit the YouTube channel
+                {coursesContent.channel}
               </a>
             </Button>
           </div>

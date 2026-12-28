@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { expertise, expertiseDetails, expertiseDetailsContent as text } from "@/lib/site-content";
+import { expertise, expertiseDetails, sectionContent, expertiseDetailsContent as text } from "@/lib/site-content";
 
 export function ExpertiseSection() {
   const [selected, setSelected] = useState<number | null>(null);
@@ -23,7 +23,7 @@ export function ExpertiseSection() {
   return (
     <>
       <PageIntro eyebrow="Expertise" title="Skills built through years of teaching.">
-        The areas she works in every day, and the strengths she brings to every learner.
+        {sectionContent.expertise}
       </PageIntro>
       <section className="mx-auto grid max-w-6xl gap-5 px-5 pb-8 md:pb-10 md:grid-cols-2">
         {expertise.map((item, index) => (

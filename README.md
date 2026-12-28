@@ -13,6 +13,10 @@ npm i
 npm run dev
 ```
 
+## Resume
+
+Set `resumeContent.url` in `src/lib/site-content.ts` to the Google Drive or Google Docs sharing link for the resume. Share the file with "Anyone with the link" as a viewer. The home page **Resume** button opens a preview with a download option.
+
 ## Contact form
 
 Configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env`. Database migrations use `DATABASE_URL`.

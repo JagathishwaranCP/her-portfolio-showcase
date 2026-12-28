@@ -1,13 +1,13 @@
 import { Award, BadgeCheck } from "lucide-react";
 
 import { PageIntro } from "@/components/page-intro";
-import { achievements, credentials } from "@/lib/site-content";
+import { achievements, credentials, sectionContent } from "@/lib/site-content";
 
 export function AchievementsSection() {
   return (
     <>
       <PageIntro eyebrow="Achievements" title="Milestones and credentials.">
-        The work she is proud of and the qualifications behind her teaching.
+        {sectionContent.achievements}
       </PageIntro>
       <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-8 md:pb-10 md:grid-cols-2">
         <div>

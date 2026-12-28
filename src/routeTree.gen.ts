@@ -10,15 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BookReviewRouteImport } from './routes/book-review'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ExpertiseRouteImport } from './routes/expertise'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ResearchPaperRouteImport } from './routes/research-paper'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AchievementsRoute = AchievementsRouteImport.update({
@@ -29,6 +38,11 @@ const AchievementsRoute = AchievementsRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookReviewRoute = BookReviewRouteImport.update({
+  id: '/book-review',
+  path: '/book-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -46,55 +60,104 @@ const ExpertiseRoute = ExpertiseRouteImport.update({
   path: '/expertise',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchPaperRoute = ResearchPaperRouteImport.update({
+  id: '/research-paper',
+  path: '/research-paper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/achievements': typeof AchievementsRoute
   '/admin': typeof AdminRoute
+  '/book-review': typeof BookReviewRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/expertise': typeof ExpertiseRoute
+  '/profile': typeof ProfileRoute
+  '/research-paper': typeof ResearchPaperRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/achievements': typeof AchievementsRoute
   '/admin': typeof AdminRoute
+  '/book-review': typeof BookReviewRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/expertise': typeof ExpertiseRoute
+  '/profile': typeof ProfileRoute
+  '/research-paper': typeof ResearchPaperRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/achievements': typeof AchievementsRoute
   '/admin': typeof AdminRoute
+  '/book-review': typeof BookReviewRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
   '/expertise': typeof ExpertiseRoute
+  '/profile': typeof ProfileRoute
+  '/research-paper': typeof ResearchPaperRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/achievements' | '/admin' | '/contact' | '/courses' | '/expertise'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/achievements' | '/admin' | '/contact' | '/courses' | '/expertise'
-  id:
-    | '__root__'
     | '/'
+    | '/about'
     | '/achievements'
     | '/admin'
+    | '/book-review'
     | '/contact'
     | '/courses'
     | '/expertise'
+    | '/profile'
+    | '/research-paper'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/about'
+    | '/achievements'
+    | '/admin'
+    | '/book-review'
+    | '/contact'
+    | '/courses'
+    | '/expertise'
+    | '/profile'
+    | '/research-paper'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/achievements'
+    | '/admin'
+    | '/book-review'
+    | '/contact'
+    | '/courses'
+    | '/expertise'
+    | '/profile'
+    | '/research-paper'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AchievementsRoute: typeof AchievementsRoute
   AdminRoute: typeof AdminRoute
+  BookReviewRoute: typeof BookReviewRoute
   ContactRoute: typeof ContactRoute
   CoursesRoute: typeof CoursesRoute
   ExpertiseRoute: typeof ExpertiseRoute
+  ProfileRoute: typeof ProfileRoute
+  ResearchPaperRoute: typeof ResearchPaperRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/achievements': {
@@ -118,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-review': {
+      id: '/book-review'
+      path: '/book-review'
+      fullPath: '/book-review'
+      preLoaderRoute: typeof BookReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -141,16 +218,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpertiseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research-paper': {
+      id: '/research-paper'
+      path: '/research-paper'
+      fullPath: '/research-paper'
+      preLoaderRoute: typeof ResearchPaperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AchievementsRoute: AchievementsRoute,
   AdminRoute: AdminRoute,
+  BookReviewRoute: BookReviewRoute,
   ContactRoute: ContactRoute,
   CoursesRoute: CoursesRoute,
   ExpertiseRoute: ExpertiseRoute,
+  ProfileRoute: ProfileRoute,
+  ResearchPaperRoute: ResearchPaperRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

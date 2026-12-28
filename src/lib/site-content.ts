@@ -14,9 +14,23 @@ export const site = {
   "youtubeUrl": "https://www.youtube.com/results?search_query=programming+for+beginners"
 } as const;
 
+export const resumeContent = {
+  // Paste the Google Drive sharing link here. Set sharing to "Anyone with the link can view".
+  url: "",
+  button: "Resume",
+  title: "Resume",
+  description: "View or download Kiruba Nagini's resume.",
+  previewTitle: "Kiruba Nagini's resume",
+  download: "Download resume",
+  downloadName: "Kiruba-Nagini-Resume.pdf",
+  unavailable: "The resume is currently unavailable.",
+};
+
 export const homeImage = {
   "src": "/images/home-usa-professional-woman.jpg",
-  "alt": "Smiling professional woman in a gray blazer sitting by a window"
+  "alt": "Smiling professional woman in a gray blazer sitting by a window",
+  "experience": "13+ years of experience",
+  "students": "Trained around 100+ students"
 } as const;
 
 export const navItems = [
@@ -98,20 +112,8 @@ export const expertise = [
   }
 ] as const;
 
-// Sample statistics: update these with her actual experience and learner numbers.
+// Sample statistics: update these with actual workshop numbers.
 export const profileStats = [
-  {
-    "id": "experience",
-    "value": 10,
-    "suffix": "+",
-    "label": "Years of experience"
-  },
-  {
-    "id": "learners",
-    "value": 1200,
-    "suffix": "+",
-    "label": "Learners guided"
-  },
   {
     "id": "courses",
     "value": 0,
@@ -138,7 +140,7 @@ export const expertiseDetailsContent = {
 
 export const expertiseDetails = [
   {
-    "overview": "Each lesson is planned around clear learning goals. She introduces one idea at a time, connects it to familiar examples and checks understanding before moving on to more advanced topics.",
+    "overview": "Each lesson is planned around clear learning goals. I introduce one idea at a time, connect it to familiar examples and check understanding before moving on to more advanced topics.",
     "approach": [
       {
         "title": "Plan the lesson",
@@ -161,7 +163,7 @@ export const expertiseDetails = [
     ]
   },
   {
-    "overview": "She turns a subject into a structured video course, from planning the curriculum to recording lessons and preparing supporting study materials.",
+    "overview": "I turn a subject into a structured video course, from planning the curriculum to recording lessons and preparing supporting study materials.",
     "approach": [
       {
         "title": "Design the curriculum",
@@ -184,7 +186,7 @@ export const expertiseDetails = [
     ]
   },
   {
-    "overview": "Mentoring is tailored to each learner. She helps them set realistic goals, choose a learning plan and work through challenges with regular feedback.",
+    "overview": "Mentoring is tailored to each learner. I help learners set realistic goals, choose a learning plan and work through challenges with regular feedback.",
     "approach": [
       {
         "title": "Understand goals",
@@ -207,7 +209,7 @@ export const expertiseDetails = [
     ]
   },
   {
-    "overview": "She adapts her communication to the audience, whether she is leading a workshop, presenting to a group or explaining an idea in a small discussion.",
+    "overview": "I adapt my communication to the audience, whether I am leading a workshop, presenting to a group or explaining an idea in a small discussion.",
     "approach": [
       {
         "title": "Know the audience",
@@ -230,7 +232,7 @@ export const expertiseDetails = [
     ]
   },
   {
-    "overview": "She combines classroom observations with learner feedback to understand which teaching methods work best. Her research focuses on accessible education, active learning and the use of technology in teaching.",
+    "overview": "I combine classroom observations with learner feedback to understand which teaching methods work best. My research focuses on accessible education, active learning and the use of technology in teaching.",
     "approach": [
       {
         "title": "Define the question",
@@ -253,7 +255,7 @@ export const expertiseDetails = [
     ]
   },
   {
-    "overview": "She designs online learning spaces that are easy to navigate and accessible to learners with different needs, combining video, written resources and interactive practice.",
+    "overview": "I design online learning spaces that are easy to navigate and accessible to learners with different needs, combining video, written resources and interactive practice.",
     "approach": [
       {
         "title": "Choose the right tools",
@@ -632,7 +634,7 @@ export type BookReview = {
 export const bookReviewContent = {
   "eyebrow": "Book Review",
   "title": "Books and reflections.",
-  "description": "Books that inspire her reading, learning and teaching.",
+  "description": "Books that inspire my reading, learning and teaching.",
   "author": "Author",
   "publisher": "Publisher",
   "year": "Year",
@@ -699,6 +701,21 @@ export const bookReviews: BookReview[] = [
     ]
   }
 ];
+
+export const sectionContent = {
+  expertise: "The areas I work in every day, and the strengths I bring to every learner.",
+  achievements: "The work I am proud of and the qualifications behind my teaching.",
+};
+
+export const coursesContent = {
+  eyebrow: "Courses",
+  title: "Learn with me on YouTube.",
+  description: "Complete video courses, free to watch, organised so you always know what to learn next.",
+  fullCourses: "Full courses",
+  listTitle: "All courses",
+  listDescription: "Browse all courses and open each course to see its videos.",
+  channel: "Visit the YouTube channel",
+};
 
 export const courseVideoContent = {
   open: "Open course",
@@ -1065,7 +1082,7 @@ export const academicValidation = {
 };
 
 export const aboutContent = {
-  "title": "About her",
+  "title": "About me",
   "facts": [
     {
       "label": "Location",

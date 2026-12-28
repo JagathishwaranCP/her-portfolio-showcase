@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 import { AchievementsSection } from "@/components/sections/achievements";
 import { BookReviewSection } from "@/components/sections/book-review";
@@ -8,9 +8,10 @@ import { ContactSection } from "@/components/sections/contact";
 import { CoursesSection } from "@/components/sections/courses";
 import { ExpertiseSection } from "@/components/sections/expertise";
 import { ProfileStats } from "@/components/profile-stats";
+import { ResumeDialog } from "@/components/resume-dialog";
 import { Button } from "@/components/ui/button";
 import { getCourses } from "@/lib/courses.functions";
-import { homeImage, navItems, site } from "@/lib/site-content";
+import { aboutContent, homeImage, navItems, site } from "@/lib/site-content";
 
 const sections = [
   { id: "expertise", Component: ExpertiseSection },
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Kiruba Nagini — Educator, Mentor & Course Creator" },
       {
         property: "og:description",
-        content: "Profile of Kiruba Nagini: her teaching, courses and achievements.",
+        content: "Profile of Kiruba Nagini: teaching, courses and achievements.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -70,15 +71,7 @@ function Index() {
                 {site.intro}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button
-                  asChild
-                  size="lg"
-                  className="rounded-full bg-[#faf8f0] text-[#164b3e] hover:bg-white"
-                >
-                  <a href="/#courses">
-                    View courses <ArrowRight />
-                  </a>
-                </Button>
+                <ResumeDialog />
                 <Button
                   asChild
                   size="lg"
@@ -104,8 +97,8 @@ function Index() {
                   <GraduationCap className="size-5" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <p className="font-display text-xl leading-tight font-medium">{site.name}</p>
-                  <p className="mt-1 text-sm text-white/90">{site.role}</p>
+                  <p className="font-display text-lg leading-tight font-medium sm:text-xl">{homeImage.experience}</p>
+                  <p className="mt-1 text-sm text-white/90">{homeImage.students}</p>
                 </div>
               </div>
             </div>
@@ -115,7 +108,7 @@ function Index() {
         <section id="about" className="border-t border-border">
           <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
             <div className="grid gap-4 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] md:gap-10">
-              <h2 className="text-3xl font-medium text-foreground md:text-4xl">About her</h2>
+              <h2 className="text-3xl font-medium text-foreground md:text-4xl">{aboutContent.title}</h2>
               <div className="space-y-3 text-lg leading-relaxed text-muted-foreground">
                 {site.about.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>

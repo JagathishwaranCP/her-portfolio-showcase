@@ -107,10 +107,74 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const refreshHomeScript = `(function () {
+  var navigation = performance.getEntriesByType("navigation")[0];
+  var key = "tsr-scroll-restoration-v1_3";
+  var flag = "portfolio-refresh-home";
+  var redirected = false;
+  try {
+    redirected = sessionStorage.getItem(flag) === "1";
+    sessionStorage.removeItem(flag);
+  } catch (e) {}
+
+  if (!redirected && (!navigation || navigation.type !== "reload")) return;
+  // Keep the administration page available when an administrator refreshes it.
+  if (location.pathname === "/admin" || location.pathname === "/admin/") return;
+
+  function clearScroll() {
+    try { sessionStorage.removeItem(key); } catch (e) {}
+  }
+  clearScroll();
+  history.scrollRestoration = "manual";
+
+  if (location.pathname !== "/") {
+    try { sessionStorage.setItem(flag, "1"); } catch (e) {}
+    window.addEventListener("pagehide", function () {
+      clearScroll();
+      history.scrollRestoration = "manual";
+    });
+    location.replace("/");
+    return;
+  }
+
+  if (location.hash || location.search) {
+    history.replaceState(history.state, "", "/");
+  }
+
+  var active = true;
+  var interactions = ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"];
+  function toTop() {
+    if (active) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  function stop() {
+    active = false;
+    interactions.forEach(function (event) {
+      window.removeEventListener(event, stop, true);
+    });
+    window.removeEventListener("load", onLoad);
+    document.removeEventListener("DOMContentLoaded", toTop);
+  }
+  function onLoad() {
+    toTop();
+    requestAnimationFrame(function () { requestAnimationFrame(toTop); });
+    window.setTimeout(function () {
+      toTop();
+      stop();
+    }, 500);
+  }
+
+  interactions.forEach(function (event) {
+    window.addEventListener(event, stop, { capture: true, passive: true });
+  });
+  document.addEventListener("DOMContentLoaded", toTop);
+  window.addEventListener("load", onLoad);
+})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: refreshHomeScript }} />
         <HeadContent />
       </head>
       <body>

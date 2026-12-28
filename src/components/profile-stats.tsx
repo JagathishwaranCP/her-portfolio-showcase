@@ -1,11 +1,9 @@
-import { Award, BookOpen, GraduationCap, Users } from "lucide-react";
+import { Award, BookOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { profileStats } from "@/lib/site-content";
 
 const icons = {
-  experience: GraduationCap,
-  learners: Users,
   courses: BookOpen,
   workshops: Award,
 };
@@ -60,7 +58,7 @@ export function ProfileStats({ courseCount }: { courseCount: number }) {
   }, []);
 
   return (
-    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+    <dl ref={ref} className="mt-6 grid grid-cols-2 gap-3">
       {profileStats.map((stat, index) => {
         const Icon = icons[stat.id];
         const value = stat.id === "courses" ? courseCount : stat.value;
