@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -9,8 +9,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitContact } from "@/lib/contact.functions";
 import { contactSchema } from "@/lib/contact-schema";
+import { contactContent } from "@/lib/site-content";
 
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
+
+const contactIcons = {
+  mail: Mail,
+  contact: Phone,
+  location: MapPin,
+  linkedin: Linkedin,
+} as const;
 
 export function ContactSection() {
   const send = useServerFn(submitContact);
@@ -57,11 +65,44 @@ export function ContactSection() {
         <h2 className="mt-2 text-3xl font-medium text-balance text-foreground md:text-4xl">
           Let's start a conversation.
         </h2>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Questions about a course, mentoring or working together? Send a message below.
-        </p>
+        <ul className="mt-6 flex flex-wrap gap-4" aria-label={contactContent.detailsTitle}>
+          {contactContent.items.map((item) => {
+            const Icon = contactIcons[item.id];
+            const isLocation = item.id === "location";
+            const external = item.href.startsWith("http");
+            const body = (
+              <>
+                <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="text-sm font-medium text-foreground">{item.label}</span>
+                {isLocation ? (
+                  <span className="text-xs leading-snug text-muted-foreground">{item.value}</span>
+                ) : null}
+              </>
+            );
+            return (
+              <li key={item.id}>
+                {isLocation ? (
+                  <p className="flex w-[7.5rem] flex-col items-center gap-2 rounded-2xl text-center">
+                    {body}
+                  </p>
+                ) : (
+                  <a
+                    href={item.href}
+                    aria-label={item.redirectLabel}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex w-[4.75rem] flex-col items-center gap-2 rounded-2xl text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {body}
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <section className="mt-5 md:mt-0">
+      <section id="contact-form" className="mt-5 md:mt-0">
         {sent ? (
           <div
             role="status"

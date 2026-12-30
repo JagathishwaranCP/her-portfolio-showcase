@@ -7,6 +7,7 @@ import { ResearchPaperSection } from "@/components/sections/research-paper";
 import { ContactSection } from "@/components/sections/contact";
 import { CoursesSection } from "@/components/sections/courses";
 import { ExpertiseSection } from "@/components/sections/expertise";
+import { EducationDialog } from "@/components/education-dialog";
 import { ProfileStats } from "@/components/profile-stats";
 import { ResumeDialog } from "@/components/resume-dialog";
 import { Button } from "@/components/ui/button";
@@ -34,17 +35,10 @@ export const Route = createFileRoute("/")({
   loader: () => getCourses(),
   head: () => ({
     meta: [
-      { title: "Kiruba Nagini — Educator, Mentor & Course Creator" },
-      {
-        name: "description",
-        content:
-          "Meet Kiruba Nagini, an educator and mentor creating clear, practical YouTube courses for learners at every level.",
-      },
-      { property: "og:title", content: "Kiruba Nagini — Educator, Mentor & Course Creator" },
-      {
-        property: "og:description",
-        content: "Profile of Kiruba Nagini: teaching, courses and achievements.",
-      },
+      { title: `${site.name} — ${site.tagline}` },
+      { name: "description", content: site.about[0] },
+      { property: "og:title", content: `${site.name} — ${site.tagline}` },
+      { property: "og:description", content: site.about[0] },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -60,8 +54,8 @@ function Index() {
         <section className="mx-auto max-w-6xl px-5 py-6 md:py-8">
           <div className="bg-cover-gradient grid overflow-hidden rounded-3xl text-[#faf8f0] shadow-lg md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div className="relative z-10 flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:p-12">
-              <p className="w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-[#faf8f0] uppercase">
-                {site.role}
+              <p className="affiliate-shine w-fit max-w-full rounded-full border px-3.5 py-1.5 text-sm font-semibold tracking-wide text-balance sm:text-[0.95rem]">
+                <span className="affiliate-shine-text">{site.role}</span>
               </p>
               <h1 className="mt-5 text-5xl leading-[1.05] font-medium text-balance md:text-6xl lg:text-7xl">
                 {site.name}
@@ -113,6 +107,9 @@ function Index() {
                 {site.about.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
+                <div className="pt-2">
+                  <EducationDialog />
+                </div>
               </div>
             </div>
             <ProfileStats courseCount={courses.length} />

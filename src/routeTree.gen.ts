@@ -16,9 +16,12 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BookReviewRouteImport } from './routes/book-review'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CoursesRouteImport } from './routes/courses'
+import { Route as EducationRouteImport } from './routes/education'
 import { Route as ExpertiseRouteImport } from './routes/expertise'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResearchPaperRouteImport } from './routes/research-paper'
+import { Route as ExpertiseIndexRouteImport } from './routes/expertise.index'
+import { Route as ExpertiseTopicRouteImport } from './routes/expertise.$topic'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,6 +58,11 @@ const CoursesRoute = CoursesRouteImport.update({
   path: '/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EducationRoute = EducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExpertiseRoute = ExpertiseRouteImport.update({
   id: '/expertise',
   path: '/expertise',
@@ -70,6 +78,16 @@ const ResearchPaperRoute = ResearchPaperRouteImport.update({
   path: '/research-paper',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpertiseIndexRoute = ExpertiseIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExpertiseRoute,
+} as any)
+const ExpertiseTopicRoute = ExpertiseTopicRouteImport.update({
+  id: '/$topic',
+  path: '/$topic',
+  getParentRoute: () => ExpertiseRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -79,9 +97,12 @@ export interface FileRoutesByFullPath {
   '/book-review': typeof BookReviewRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
-  '/expertise': typeof ExpertiseRoute
+  '/education': typeof EducationRoute
+  '/expertise': typeof ExpertiseRouteWithChildren
   '/profile': typeof ProfileRoute
   '/research-paper': typeof ResearchPaperRoute
+  '/expertise/$topic': typeof ExpertiseTopicRoute
+  '/expertise/': typeof ExpertiseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,9 +112,11 @@ export interface FileRoutesByTo {
   '/book-review': typeof BookReviewRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
-  '/expertise': typeof ExpertiseRoute
+  '/education': typeof EducationRoute
   '/profile': typeof ProfileRoute
   '/research-paper': typeof ResearchPaperRoute
+  '/expertise/$topic': typeof ExpertiseTopicRoute
+  '/expertise': typeof ExpertiseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,9 +127,12 @@ export interface FileRoutesById {
   '/book-review': typeof BookReviewRoute
   '/contact': typeof ContactRoute
   '/courses': typeof CoursesRoute
-  '/expertise': typeof ExpertiseRoute
+  '/education': typeof EducationRoute
+  '/expertise': typeof ExpertiseRouteWithChildren
   '/profile': typeof ProfileRoute
   '/research-paper': typeof ResearchPaperRoute
+  '/expertise/$topic': typeof ExpertiseTopicRoute
+  '/expertise/': typeof ExpertiseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,9 +144,12 @@ export interface FileRouteTypes {
     | '/book-review'
     | '/contact'
     | '/courses'
+    | '/education'
     | '/expertise'
     | '/profile'
     | '/research-paper'
+    | '/expertise/$topic'
+    | '/expertise/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -130,9 +159,11 @@ export interface FileRouteTypes {
     | '/book-review'
     | '/contact'
     | '/courses'
-    | '/expertise'
+    | '/education'
     | '/profile'
     | '/research-paper'
+    | '/expertise/$topic'
+    | '/expertise'
   id:
     | '__root__'
     | '/'
@@ -142,9 +173,12 @@ export interface FileRouteTypes {
     | '/book-review'
     | '/contact'
     | '/courses'
+    | '/education'
     | '/expertise'
     | '/profile'
     | '/research-paper'
+    | '/expertise/$topic'
+    | '/expertise/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -155,7 +189,8 @@ export interface RootRouteChildren {
   BookReviewRoute: typeof BookReviewRoute
   ContactRoute: typeof ContactRoute
   CoursesRoute: typeof CoursesRoute
-  ExpertiseRoute: typeof ExpertiseRoute
+  EducationRoute: typeof EducationRoute
+  ExpertiseRoute: typeof ExpertiseRouteWithChildren
   ProfileRoute: typeof ProfileRoute
   ResearchPaperRoute: typeof ResearchPaperRoute
 }
@@ -211,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/education': {
+      id: '/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof EducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/expertise': {
       id: '/expertise'
       path: '/expertise'
@@ -232,8 +274,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchPaperRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expertise/': {
+      id: '/expertise/'
+      path: '/'
+      fullPath: '/expertise/'
+      preLoaderRoute: typeof ExpertiseIndexRouteImport
+      parentRoute: typeof ExpertiseRoute
+    }
+    '/expertise/$topic': {
+      id: '/expertise/$topic'
+      path: '/$topic'
+      fullPath: '/expertise/$topic'
+      preLoaderRoute: typeof ExpertiseTopicRouteImport
+      parentRoute: typeof ExpertiseRoute
+    }
   }
 }
+
+interface ExpertiseRouteChildren {
+  ExpertiseTopicRoute: typeof ExpertiseTopicRoute
+  ExpertiseIndexRoute: typeof ExpertiseIndexRoute
+}
+
+const ExpertiseRouteChildren: ExpertiseRouteChildren = {
+  ExpertiseTopicRoute: ExpertiseTopicRoute,
+  ExpertiseIndexRoute: ExpertiseIndexRoute,
+}
+
+const ExpertiseRouteWithChildren = ExpertiseRoute._addFileChildren(
+  ExpertiseRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -243,7 +313,8 @@ const rootRouteChildren: RootRouteChildren = {
   BookReviewRoute: BookReviewRoute,
   ContactRoute: ContactRoute,
   CoursesRoute: CoursesRoute,
-  ExpertiseRoute: ExpertiseRoute,
+  EducationRoute: EducationRoute,
+  ExpertiseRoute: ExpertiseRouteWithChildren,
   ProfileRoute: ProfileRoute,
   ResearchPaperRoute: ResearchPaperRoute,
 }

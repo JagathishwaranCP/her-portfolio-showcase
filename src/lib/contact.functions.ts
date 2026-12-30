@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { contactSchema } from "./contact-schema";
+import { contactContent } from "./site-content";
 
 export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((d) => contactSchema.parse(d))
@@ -19,7 +20,8 @@ export const submitContact = createServerFn({ method: "POST" })
 
     const apiKey = process.env["RESEND_API_KEY"];
     const from = process.env["CONTACT_EMAIL_FROM"];
-    const to = process.env["CONTACT_EMAIL_TO"];
+    const ownerEmail = contactContent.items.find((item) => item.id === "mail")?.value;
+    const to = process.env["CONTACT_EMAIL_TO"] || ownerEmail;
     if (apiKey && from && to) {
       try {
         const response = await fetch("https://api.resend.com/emails", {

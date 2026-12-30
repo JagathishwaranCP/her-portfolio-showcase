@@ -185,9 +185,12 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4,
+  h5 {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
+    text-align: left;
   }
 }
 
@@ -262,6 +265,418 @@
     transform: translateY(-6px);
   }
 }
+
+.affiliate-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in oklch, var(--gold) 72%, white);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--gold) 28%, transparent),
+      color-mix(in oklch, white 12%, transparent)
+    );
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--gold) 35%, transparent),
+    0 0 22px color-mix(in oklch, var(--gold) 32%, transparent);
+}
+
+.affiliate-shine-text {
+  position: relative;
+  z-index: 1;
+  color: #f6e7c1;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .affiliate-shine-text {
+    background-image: linear-gradient(
+      105deg,
+      #f0dfb8 0%,
+      #f0dfb8 34%,
+      #fff4d2 46%,
+      #ffffff 50%,
+      #fff4d2 54%,
+      #f0dfb8 66%,
+      #f0dfb8 100%
+    );
+    background-size: 220% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+.affiliate-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 12%,
+    rgb(255 255 255 / 0.22) 40%,
+    rgb(255 250 235 / 0.78) 50%,
+    rgb(255 255 255 / 0.22) 60%,
+    transparent 88%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .affiliate-shine-text {
+    animation: affiliate-text-shine 3.4s linear infinite;
+  }
+
+  .affiliate-shine::after {
+    animation: affiliate-badge-shine 3.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .affiliate-shine-text {
+    background: none;
+    color: #f6e7c1;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  .affiliate-shine::after {
+    display: none;
+  }
+}
+
+@keyframes affiliate-text-shine {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes affiliate-badge-shine {
+  0%,
+  18% {
+    transform: translateX(-130%);
+  }
+  55%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.experience-timeline {
+  --experience-line-x: 0.45rem;
+  --experience-dot-size: 0.78rem;
+  --experience-gap: 1rem;
+  position: relative;
+  padding-left: 1.45rem;
+}
+
+.experience-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 1.45rem;
+  left: calc(var(--experience-line-x) - 1.45rem);
+  width: 2px;
+  height: calc(100% + var(--experience-gap));
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--primary) 70%, var(--gold)),
+    color-mix(in oklch, var(--border) 80%, transparent)
+  );
+}
+
+.experience-dot {
+  position: absolute;
+  z-index: 1;
+  top: 1.45rem;
+  left: calc(var(--experience-line-x) - 1.45rem);
+  width: var(--experience-dot-size);
+  height: var(--experience-dot-size);
+  border: 2px solid var(--background);
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 18%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.experience-card,
+.partnership-card,
+.talk-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.experience-card:hover,
+.partnership-card:hover,
+.talk-card:hover {
+  border-color: color-mix(in oklch, var(--gold) 45%, var(--border));
+  box-shadow:
+    var(--shadow-soft),
+    0 12px 28px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+
+.credential-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7.5rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.credential-logo {
+  display: block;
+  width: min(20rem, 100%);
+  height: 5.5rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.partnership-card {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--gold) 10%, var(--card)),
+      var(--card) 42%
+    );
+}
+
+.expertise-list {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.expertise-card {
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--card);
+  padding: 1.15rem 1.2rem 1.25rem;
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.expertise-topic-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.expertise-topic-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  color: var(--foreground);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.expertise-topic-link:hover,
+.expertise-topic-link:focus-visible {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.expertise-topic-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 16%, transparent);
+}
+
+.expertise-item:hover .expertise-card,
+.expertise-item:focus-within .expertise-card {
+  border-color: color-mix(in oklch, var(--primary) 40%, var(--border));
+  box-shadow:
+    var(--shadow-soft),
+    0 10px 24px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+
+.education-timeline {
+  --edu-marker: 3.2rem;
+  --edu-gap: 1.1rem;
+  position: relative;
+  display: grid;
+  gap: var(--edu-gap);
+}
+
+.education-point {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--edu-marker) minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+}
+
+.education-point:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--edu-marker) / 2);
+  left: calc(var(--edu-marker) / 2);
+  width: 2px;
+  height: calc(100% + var(--edu-gap));
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    var(--primary),
+    color-mix(in oklch, var(--gold) 70%, var(--border))
+  );
+}
+
+.education-point-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: var(--edu-marker);
+  height: var(--edu-marker);
+  align-items: center;
+  justify-content: center;
+  border: 2px solid color-mix(in oklch, var(--gold) 55%, var(--primary));
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  box-shadow: 0 0 0 5px color-mix(in oklch, var(--primary-soft) 80%, transparent);
+}
+
+.education-point-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--card);
+  padding: 1.15rem 1.2rem 1.25rem;
+  text-align: left;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.education-point-card::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--edu-marker) / 2);
+  left: -0.38rem;
+  width: 0.76rem;
+  height: 0.76rem;
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: var(--card);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.education-point-year {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary-soft) 88%, var(--gold));
+  padding: 0.22rem 0.7rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.education-point:hover .education-point-card,
+.education-point:focus-within .education-point-card {
+  border-color: color-mix(in oklch, var(--primary) 40%, var(--border));
+  box-shadow:
+    var(--shadow-soft),
+    0 10px 24px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-card,
+  .partnership-card,
+  .talk-card,
+  .education-point,
+  .expertise-item {
+    animation: section-rise 620ms ease both;
+  }
+
+  .experience-card:hover,
+  .partnership-card:hover,
+  .talk-card:hover,
+  .education-point:hover .education-point-card,
+  .expertise-item:hover .expertise-card {
+    transform: translateY(-3px);
+  }
+
+  .partnership-logo,
+  .talk-logo {
+    animation: logo-float 4.6s ease-in-out infinite;
+  }
+
+  .talk-card:nth-child(2) .talk-logo {
+    animation-delay: 0.7s;
+  }
+
+  .partnership-card {
+    animation-name: section-rise, partnership-glow;
+    animation-duration: 620ms, 3.6s;
+    animation-timing-function: ease, ease-in-out;
+    animation-delay: 120ms, 0.4s;
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: both, none;
+  }
+}
+
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes partnership-glow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-soft);
+  }
+  50% {
+    box-shadow:
+      var(--shadow-soft),
+      0 0 0 1px color-mix(in oklch, var(--gold) 45%, transparent),
+      0 0 24px color-mix(in oklch, var(--gold) 28%, transparent);
+  }
+}
+
 .fullscreen-dialog.fullscreen-dialog {
   --dialog-width: 72rem;
   --dialog-padding: 1rem;

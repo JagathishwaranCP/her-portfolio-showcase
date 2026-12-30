@@ -27,7 +27,7 @@ Set `resumeContent.url` in `src/lib/site-content.ts` to the Google Drive or Goog
 
 Configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env`. Database migrations use `DATABASE_URL`.
 
-Contact messages are stored in the `contact_submissions` table. To also send email notifications through Resend, set `RESEND_API_KEY`, `CONTACT_EMAIL_FROM`, and `CONTACT_EMAIL_TO` on the server.
+Contact messages are stored in the `contact_submissions` table. Form notifications go to `kirubanagini@gmail.com`. To send those emails through Resend, set `RESEND_API_KEY` and `CONTACT_EMAIL_FROM` on the server. `CONTACT_EMAIL_TO` can override the destination address.
 
 ## Course administration
 

@@ -90,7 +90,9 @@ export function SiteHeader() {
           className="hidden items-center lg:flex lg:gap-1"
         >
           {navItems.map((item) => {
-            const isActive = pathname === "/" && active === item.id;
+            const isActive =
+              (pathname === "/" && active === item.id) ||
+              (item.id === "expertise" && pathname.startsWith("/expertise/"));
             return (
               <a
                 key={item.id}
@@ -151,7 +153,9 @@ export function SiteHeader() {
             </SheetHeader>
             <nav aria-label={mobileNavContent.label} className="mt-6 flex flex-1 flex-col gap-1">
               {navItems.map((item) => {
-                const isActive = pathname === "/" && active === item.id;
+                const isActive =
+                  (pathname === "/" && active === item.id) ||
+                  (item.id === "expertise" && pathname.startsWith("/expertise/"));
                 return (
                   <SheetClose asChild key={item.id}>
                     <a

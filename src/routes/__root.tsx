@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { site } from "@/lib/site-content";
 
 function NotFoundComponent() {
   return (
@@ -79,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kiruba Nagini — Educator & Course Creator" },
-      { name: "description", content: "The professional website of Kiruba Nagini: profile, expertise, courses, achievements and contact." },
-      { name: "author", content: "Kiruba Nagini" },
-      { property: "og:title", content: "Kiruba Nagini — Educator & Course Creator" },
-      { property: "og:description", content: "The professional website of Kiruba Nagini: profile, expertise, courses, achievements and contact." },
+      { title: `${site.name} — ${site.tagline}` },
+      { name: "description", content: site.about[0] },
+      { name: "author", content: site.name },
+      { property: "og:title", content: `${site.name} — ${site.tagline}` },
+      { property: "og:description", content: site.about[0] },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -120,6 +121,7 @@ const refreshHomeScript = `(function () {
   if (!redirected && (!navigation || navigation.type !== "reload")) return;
   // Keep the administration page available when an administrator refreshes it.
   if (location.pathname === "/admin" || location.pathname === "/admin/") return;
+  if (location.pathname.indexOf("/expertise/") === 0) return;
 
   function clearScroll() {
     try { sessionStorage.removeItem(key); } catch (e) {}

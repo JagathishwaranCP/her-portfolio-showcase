@@ -1,15 +1,14 @@
 // All of the site's wording lives here so it is easy to update in one place.
 export const site = {
-  "name": "Kiruba Nagini",
+  "name": "Kiruba Nagini R",
   "initials": "KN",
-  "role": "Educator, Mentor & Course Creator",
-  "tagline": "Making complex ideas simple, one lesson at a time.",
-  "intro": "I create clear, practical courses in programming, problem solving and digital learning. With more than ten years of teaching experience, I help students and professionals turn complex ideas into skills they can use with confidence.",
+  "role": "Authorised Affiliate Partner, British Learning",
+  "tagline": "Professor of Practice, Data Analytics | Leadership Development Consultant | Corporate Trainer",
+  "intro": "Bengaluru, India. I guide students seeking admission to British Learning's online education programmes.",
   "about": [
-    "I am an educator, course creator and mentor with over ten years of experience helping people learn. I began my career as a classroom instructor in 2016, where I discovered how much a clear explanation and a little encouragement can change a learner's confidence.",
-    "My work now combines classroom teaching, online courses and one-to-one mentoring. I design lessons around real examples, short practice activities and regular feedback, helping learners move from their first introduction to a subject to independent problem solving.",
-    "Through my free YouTube courses, I break topics into manageable lessons that anyone can follow at their own pace. I also create study notes and revision materials, and work with learning communities to deliver workshops for students and early-career professionals.",
-    "Outside the classroom, I enjoy reading about education and psychology, exploring new learning tools and researching ways to make online education more accessible. My goal is to create a welcoming learning environment where every question is valued."
+    "Professor of Practice in Data Analytics at Miles Education, with over 14 years of experience in academia and academic leadership. Educator, corporate trainer and coach specialising in data analytics and artificial intelligence for students and professionals.",
+    "Expertise spans Artificial Intelligence, Machine Learning Algorithms, Deep Learning, Natural Language Processing, Statistics and the development of AI agents for Finance and HR operations. Proficient in delivering training on Microsoft Copilot Studio, Python, R, SPSS and Advanced Excel.",
+    "Experienced in curriculum development, curriculum mapping and coaching, with a strong focus on applying theory to real-world challenges. Committed to creating impactful learning experiences that enable learners to work confidently with complex data and make data-driven decisions. Research interests include Millennials and Gen Z."
   ],
   "youtubeUrl": "https://www.youtube.com/results?search_query=programming+for+beginners"
 } as const;
@@ -19,18 +18,18 @@ export const resumeContent = {
   url: "",
   button: "Resume",
   title: "Resume",
-  description: "View or download Kiruba Nagini's resume.",
-  previewTitle: "Kiruba Nagini's resume",
+  description: "View or download Kiruba Nagini R's resume.",
+  previewTitle: "Kiruba Nagini R's resume",
   download: "Download resume",
-  downloadName: "Kiruba-Nagini-Resume.pdf",
+  downloadName: "Kiruba-Nagini-R-Resume.pdf",
   unavailable: "The resume is currently unavailable.",
 };
 
 export const homeImage = {
   "src": "/images/home-usa-professional-woman.jpg",
   "alt": "Smiling professional woman in a gray blazer sitting by a window",
-  "experience": "13+ years of experience",
-  "students": "Trained around 100+ students"
+  "experience": "14+ years of experience",
+  "students": "Academia and academic leadership"
 } as const;
 
 export const navItems = [
@@ -51,68 +50,594 @@ export const mobileNavContent = {
 
 export const expertise = [
   {
-    "title": "Teaching & Instruction",
-    "description": "Designing lessons that move from fundamentals to mastery, with clear explanations and worked examples.",
+    "slug": "academics-and-people",
+    "title": "Academics and People",
+    "description": "My work covers curriculum development, curriculum mapping, coaching, leadership development and corporate training. I help educational institutions and organisations build structured learning experiences, strengthen professional capabilities and improve learning outcomes.",
     "skills": [
-      "Concept explanation",
-      "Lesson planning",
-      "Worked examples",
-      "Assessment design"
+      {
+        "slug": "curriculum-development",
+        "title": "Curriculum Development",
+        "pageTitle": "Designing Effective Learning Curricula",
+        "introduction": "I support educational institutions in designing structured, industry-relevant curricula that connect academic concepts with practical skills and professional requirements.",
+        "focus": [
+          {
+            "title": "Curriculum Design and Development",
+            "detail": "Developing structured academic programmes with clearly defined learning objectives, subject areas, modules and practical learning activities."
+          },
+          {
+            "title": "Industry-Oriented Curriculum",
+            "detail": "Aligning academic content with current industry requirements, emerging technologies and professional skill expectations."
+          },
+          {
+            "title": "Learning Outcomes and Assessment",
+            "detail": "Establishing measurable learning outcomes and designing appropriate assessments to evaluate students' knowledge, practical abilities and overall progress."
+          },
+          {
+            "title": "Practical and Experiential Learning",
+            "detail": "Integrating projects, case studies, assignments, workshops and real-world problem-solving activities into academic programmes."
+          },
+          {
+            "title": "Curriculum Review and Enhancement",
+            "detail": "Evaluating existing curricula, identifying learning gaps and updating academic content to maintain relevance and effectiveness."
+          }
+        ],
+        "related": [
+          "curriculum-mapping",
+          "coaching",
+          "leadership-development",
+          "corporate-training"
+        ],
+        "audience": "Educational institutions, universities, academic coordinators, faculty members and curriculum development teams."
+      },
+      {
+        "slug": "curriculum-mapping",
+        "title": "Curriculum Mapping",
+        "pageTitle": "Connecting Learning Outcomes with Academic Programmes",
+        "introduction": "I help institutions map academic programmes, learning objectives, course content and assessments to ensure structured and consistent learning progression.",
+        "focus": [
+          {
+            "title": "Learning Outcome Mapping",
+            "detail": "Connecting programme outcomes, course outcomes and individual learning objectives to create a clear academic framework."
+          },
+          {
+            "title": "Course and Subject Alignment",
+            "detail": "Mapping individual subjects, modules and topics against the expected competencies and skills of a programme."
+          },
+          {
+            "title": "Assessment Mapping",
+            "detail": "Aligning examinations, assignments, projects and practical assessments with defined learning outcomes."
+          },
+          {
+            "title": "Skill Gap Identification",
+            "detail": "Identifying missing competencies, overlapping content and areas that require improvements within the curriculum."
+          },
+          {
+            "title": "Academic Programme Evaluation",
+            "detail": "Reviewing curriculum structures to improve learning progression, academic consistency and industry relevance."
+          }
+        ],
+        "related": [
+          "curriculum-development",
+          "coaching",
+          "leadership-development",
+          "corporate-training"
+        ],
+        "audience": "Universities, colleges, academic administrators, programme coordinators and faculty development teams."
+      },
+      {
+        "slug": "coaching",
+        "title": "Coaching",
+        "pageTitle": "Professional Coaching and Individual Development",
+        "introduction": "I provide structured coaching to help students, educators and professionals improve their technical knowledge, communication, problem-solving abilities and professional confidence.",
+        "focus": [
+          {
+            "title": "Individual Skill Development",
+            "detail": "Identifying individual strengths and development areas and creating structured learning paths."
+          },
+          {
+            "title": "Technical and Professional Coaching",
+            "detail": "Supporting learners in improving technical competencies, workplace skills and professional knowledge."
+          },
+          {
+            "title": "Performance Improvement",
+            "detail": "Helping individuals identify performance gaps and develop practical strategies to improve their effectiveness."
+          },
+          {
+            "title": "Career Development Guidance",
+            "detail": "Providing guidance on career pathways, professional skill development, interview preparation and career readiness."
+          },
+          {
+            "title": "Continuous Learning and Feedback",
+            "detail": "Using regular feedback, progress reviews and practical activities to support continuous improvement."
+          }
+        ],
+        "related": [
+          "curriculum-development",
+          "curriculum-mapping",
+          "leadership-development",
+          "corporate-training"
+        ],
+        "audience": "Students, graduates, working professionals, educators and individuals seeking professional development."
+      },
+      {
+        "slug": "leadership-development",
+        "title": "Leadership Development",
+        "pageTitle": "Developing Effective Leaders and Teams",
+        "introduction": "I focus on developing leadership capabilities through structured learning, professional coaching and practical activities that strengthen decision-making, communication and team management.",
+        "focus": [
+          {
+            "title": "Leadership Fundamentals",
+            "detail": "Understanding leadership principles, responsibilities, leadership styles and organisational expectations."
+          },
+          {
+            "title": "Strategic Thinking and Decision-Making",
+            "detail": "Developing the ability to analyse situations, evaluate alternatives and make informed decisions."
+          },
+          {
+            "title": "Team Management and Collaboration",
+            "detail": "Building effective teams through communication, delegation, collaboration and conflict management."
+          },
+          {
+            "title": "Communication and Influence",
+            "detail": "Strengthening professional communication, presentation skills, interpersonal relationships and stakeholder engagement."
+          },
+          {
+            "title": "Change and Performance Management",
+            "detail": "Understanding organisational change, team performance evaluation and continuous improvement strategies."
+          }
+        ],
+        "related": [
+          "coaching",
+          "corporate-training",
+          "curriculum-development",
+          "curriculum-mapping"
+        ],
+        "audience": "Emerging leaders, managers, team leads, academic leaders, entrepreneurs and working professionals."
+      },
+      {
+        "slug": "corporate-training",
+        "title": "Corporate Training",
+        "pageTitle": "Building Skills for Modern Workplaces",
+        "introduction": "I deliver structured corporate training programmes that help organisations strengthen employee capabilities, improve workplace productivity and adapt to changing business and technology requirements.",
+        "focus": [
+          {
+            "title": "Technical Skill Development",
+            "detail": "Providing training in programming, data analytics, artificial intelligence, business intelligence and other relevant technologies."
+          },
+          {
+            "title": "Professional Skill Development",
+            "detail": "Improving communication, collaboration, presentation, problem-solving and workplace effectiveness."
+          },
+          {
+            "title": "Role-Based Training",
+            "detail": "Designing learning programmes based on employee responsibilities, business functions and organisational requirements."
+          },
+          {
+            "title": "Practical and Project-Based Learning",
+            "detail": "Integrating hands-on exercises, real-world case studies, practical assignments and workplace scenarios."
+          },
+          {
+            "title": "Training Evaluation and Performance",
+            "detail": "Evaluating participant progress through assessments, feedback, practical demonstrations and learning outcomes."
+          }
+        ],
+        "related": [
+          "coaching",
+          "leadership-development",
+          "curriculum-development",
+          "curriculum-mapping"
+        ],
+        "audience": "Corporates, organisations, HR departments, L&D teams, managers and employees."
+      }
     ]
   },
   {
-    "title": "Course Creation",
-    "description": "Planning, recording and publishing complete video courses that learners can follow from start to finish.",
+    "slug": "ai-and-analytics",
+    "title": "AI and Analytics",
+    "description": "I deliver training in data analytics, machine learning and artificial intelligence, helping students and professionals develop practical technical skills, understand intelligent systems and apply data-driven approaches to real-world business challenges.",
     "skills": [
-      "Curriculum design",
-      "Video lessons",
-      "Study material",
-      "Practice exercises"
+      {
+        "slug": "building-agents-for-finance-and-hr-operations",
+        "title": "Building Agents for Finance and HR Operations",
+        "pageTitle": "Building Intelligent Agents for Finance and HR Operations",
+        "introduction": "I help students and professionals understand how AI-powered agents can automate business workflows, process information and support decision-making across finance and human resource operations.",
+        "focus": [
+          {
+            "title": "AI Agent Fundamentals",
+            "detail": "Understanding intelligent agents, their architecture, reasoning capabilities, tools, memory and interaction with external systems."
+          },
+          {
+            "title": "Finance Process Automation",
+            "detail": "Exploring AI applications in financial reporting, invoice processing, expense management, financial data analysis and compliance workflows."
+          },
+          {
+            "title": "HR Process Automation",
+            "detail": "Building intelligent workflows for recruitment assistance, employee onboarding, resume screening, employee queries and HR documentation."
+          },
+          {
+            "title": "Agent Development and Integration",
+            "detail": "Understanding how to design AI agents using large language models, APIs, databases, automation tools and external knowledge sources."
+          },
+          {
+            "title": "Workflow Automation and Decision Support",
+            "detail": "Developing AI-powered solutions that streamline repetitive tasks, retrieve relevant information and assist business teams in making informed decisions."
+          }
+        ],
+        "related": [
+          "artificial-intelligence",
+          "natural-language-processing",
+          "machine-learning-algorithms",
+          "deep-learning",
+          "statistics"
+        ],
+        "audience": "Students, finance professionals, HR professionals, business analysts, technology enthusiasts and working professionals."
+      },
+      {
+        "slug": "machine-learning-algorithms",
+        "title": "Machine Learning Algorithms",
+        "pageTitle": "Understanding Machine Learning Algorithms",
+        "introduction": "I provide practical training in machine learning algorithms, helping learners understand how computers identify patterns, learn from data and generate predictions to solve real-world problems.",
+        "focus": [
+          {
+            "title": "Machine Learning Fundamentals",
+            "detail": "Understanding machine learning concepts, learning approaches, model development and the complete machine learning lifecycle."
+          },
+          {
+            "title": "Supervised Learning Algorithms",
+            "detail": "Exploring regression and classification algorithms such as Linear Regression, Logistic Regression, Decision Trees, Random Forest and Support Vector Machines."
+          },
+          {
+            "title": "Unsupervised Learning Algorithms",
+            "detail": "Understanding clustering and dimensionality reduction techniques, including K-Means, Hierarchical Clustering and Principal Component Analysis."
+          },
+          {
+            "title": "Model Training and Evaluation",
+            "detail": "Learning data preprocessing, feature engineering, model training, testing, validation and performance evaluation using appropriate metrics."
+          },
+          {
+            "title": "Real-World Machine Learning Applications",
+            "detail": "Applying machine learning techniques to predictive analytics, customer segmentation, fraud detection, recommendation systems and business forecasting."
+          }
+        ],
+        "related": [
+          "deep-learning",
+          "statistics",
+          "artificial-intelligence",
+          "natural-language-processing",
+          "building-agents-for-finance-and-hr-operations"
+        ],
+        "audience": "Students, aspiring data scientists, data analysts, software developers and professionals interested in predictive analytics."
+      },
+      {
+        "slug": "deep-learning",
+        "title": "Deep Learning",
+        "pageTitle": "Exploring Deep Learning and Neural Networks",
+        "introduction": "I deliver practical training in deep learning, focusing on neural network architectures and advanced learning techniques used to solve complex problems involving images, text and large-scale datasets.",
+        "focus": [
+          {
+            "title": "Neural Network Fundamentals",
+            "detail": "Understanding artificial neurons, network architecture, activation functions, forward propagation and backpropagation."
+          },
+          {
+            "title": "Deep Neural Networks",
+            "detail": "Exploring multilayer neural networks, optimisation techniques, loss functions and model training processes."
+          },
+          {
+            "title": "Convolutional Neural Networks",
+            "detail": "Learning CNN architectures and their applications in image classification, object recognition and computer vision."
+          },
+          {
+            "title": "Recurrent Neural Networks",
+            "detail": "Understanding sequential data processing using RNNs, LSTMs and related architectures for time-series and language applications."
+          },
+          {
+            "title": "Deep Learning Frameworks and Applications",
+            "detail": "Working with frameworks such as TensorFlow and PyTorch to develop, train and evaluate deep learning models."
+          }
+        ],
+        "related": [
+          "machine-learning-algorithms",
+          "artificial-intelligence",
+          "natural-language-processing",
+          "statistics"
+        ],
+        "audience": "Students, aspiring AI engineers, data scientists, machine learning engineers and technology professionals."
+      },
+      {
+        "slug": "natural-language-processing",
+        "title": "Natural Language Processing",
+        "pageTitle": "Building Intelligent Language Processing Systems",
+        "introduction": "I provide training in Natural Language Processing, helping learners understand how computers process, analyse and interpret human language to build intelligent text-based applications.",
+        "focus": [
+          {
+            "title": "NLP Fundamentals and Text Preprocessing",
+            "detail": "Understanding text cleaning, tokenisation, stop-word removal, stemming, lemmatisation and text normalisation."
+          },
+          {
+            "title": "Text Representation Techniques",
+            "detail": "Exploring Bag of Words, TF-IDF, Word Embeddings and other techniques used to convert textual information into numerical representations."
+          },
+          {
+            "title": "Text Classification and Sentiment Analysis",
+            "detail": "Developing models for sentiment detection, spam classification, customer feedback analysis and document categorisation."
+          },
+          {
+            "title": "Advanced NLP Techniques",
+            "detail": "Understanding sequence modelling, attention mechanisms, transformer architectures and language model fundamentals."
+          },
+          {
+            "title": "Real-World NLP Applications",
+            "detail": "Building practical applications such as chatbots, document classification systems, information extraction, text summarisation and intelligent search."
+          }
+        ],
+        "related": [
+          "artificial-intelligence",
+          "machine-learning-algorithms",
+          "deep-learning",
+          "building-agents-for-finance-and-hr-operations"
+        ],
+        "audience": "Students, data scientists, AI engineers, software developers and professionals interested in language-based AI applications."
+      },
+      {
+        "slug": "artificial-intelligence",
+        "title": "Artificial Intelligence",
+        "pageTitle": "Understanding Artificial Intelligence and Intelligent Systems",
+        "introduction": "I deliver training in artificial intelligence, helping learners understand intelligent technologies, explore AI methodologies and develop applications that support automation, problem-solving and decision-making.",
+        "focus": [
+          {
+            "title": "AI Fundamentals",
+            "detail": "Understanding artificial intelligence concepts, intelligent systems, AI approaches and the evolution of AI technologies."
+          },
+          {
+            "title": "Search and Problem-Solving Techniques",
+            "detail": "Exploring search algorithms, knowledge representation, logical reasoning and problem-solving methods used in intelligent systems."
+          },
+          {
+            "title": "Generative AI and Large Language Models",
+            "detail": "Understanding generative AI, LLM fundamentals, prompt engineering, AI-powered applications and conversational systems."
+          },
+          {
+            "title": "AI Applications and Automation",
+            "detail": "Exploring intelligent automation across business operations, finance, healthcare, education and other industries."
+          },
+          {
+            "title": "AI Solution Development",
+            "detail": "Understanding how to integrate AI models, APIs, databases and application frameworks to develop practical AI-powered solutions."
+          }
+        ],
+        "related": [
+          "machine-learning-algorithms",
+          "deep-learning",
+          "natural-language-processing",
+          "building-agents-for-finance-and-hr-operations",
+          "statistics"
+        ],
+        "audience": "Students, developers, business professionals, aspiring AI engineers and technology enthusiasts."
+      },
+      {
+        "slug": "statistics",
+        "title": "Statistics",
+        "pageTitle": "Statistical Thinking for Data-Driven Decisions",
+        "introduction": "I provide training in statistics and statistical analysis, helping learners understand data distributions, identify meaningful patterns and apply statistical methods to support evidence-based decisions.",
+        "focus": [
+          {
+            "title": "Descriptive Statistics",
+            "detail": "Understanding measures of central tendency, dispersion, frequency distributions and data summarisation."
+          },
+          {
+            "title": "Probability and Probability Distributions",
+            "detail": "Learning probability fundamentals, conditional probability, Bayes' theorem and distributions such as Normal, Binomial and Poisson."
+          },
+          {
+            "title": "Inferential Statistics",
+            "detail": "Understanding sampling techniques, population estimation, confidence intervals and hypothesis testing."
+          },
+          {
+            "title": "Correlation and Regression Analysis",
+            "detail": "Exploring relationships between variables, correlation analysis, simple linear regression and multiple regression."
+          },
+          {
+            "title": "Statistical Applications in Analytics",
+            "detail": "Applying statistical methods to business analytics, forecasting, experimentation, research and machine learning model evaluation."
+          }
+        ],
+        "related": [
+          "machine-learning-algorithms",
+          "artificial-intelligence",
+          "deep-learning",
+          "natural-language-processing"
+        ],
+        "audience": "Students, researchers, data analysts, aspiring data scientists, business professionals and academic professionals."
+      }
     ]
   },
   {
-    "title": "Mentoring",
-    "description": "Guiding students and professionals with personal feedback, learning plans and career direction.",
+    "slug": "tools",
+    "title": "Tools",
+    "description": "I provide hands-on training in analytical, statistical and programming tools that help learners work with data, perform advanced analysis, automate processes and develop practical solutions for academic and business applications.",
     "skills": [
-      "1:1 guidance",
-      "Learning roadmaps",
-      "Career advice",
-      "Doubt clearing"
-    ]
-  },
-  {
-    "title": "Communication",
-    "description": "Presenting ideas in simple language so learners of every level can follow along comfortably.",
-    "skills": [
-      "Public speaking",
-      "Workshops",
-      "Webinars",
-      "Simplified notes"
-    ]
-  },
-  {
-    "title": "Educational Research",
-    "description": "Studying how learners engage with lessons, practice activities and feedback to improve teaching methods.",
-    "skills": [
-      "Research design",
-      "Learner surveys",
-      "Data analysis",
-      "Academic writing"
-    ]
-  },
-  {
-    "title": "Digital Learning",
-    "description": "Building accessible online learning experiences with interactive resources, quizzes and collaborative activities.",
-    "skills": [
-      "Learning platforms",
-      "Interactive quizzes",
-      "Accessible content",
-      "Online collaboration"
+      {
+        "slug": "microsoft-copilot-studio",
+        "title": "Microsoft Copilot Studio",
+        "pageTitle": "Building AI Assistants with Microsoft Copilot Studio",
+        "introduction": "I provide practical training in Microsoft Copilot Studio, helping learners design, configure and deploy intelligent conversational agents that automate business processes and improve organisational productivity.",
+        "focus": [
+          {
+            "title": "Copilot Studio Fundamentals",
+            "detail": "Understanding the platform, its capabilities, conversational agents and the process of building AI-powered assistants."
+          },
+          {
+            "title": "Agent Design and Configuration",
+            "detail": "Creating agents, defining instructions, configuring knowledge sources and designing conversational experiences."
+          },
+          {
+            "title": "Topics and Conversational Workflows",
+            "detail": "Developing conversational topics, defining triggers, managing user interactions and creating structured dialogue flows."
+          },
+          {
+            "title": "Knowledge Sources and Integrations",
+            "detail": "Connecting agents with organisational information, Microsoft services, external data sources and business applications."
+          },
+          {
+            "title": "Agent Deployment and Automation",
+            "detail": "Publishing agents, testing conversational performance and integrating automated workflows using Power Automate."
+          }
+        ],
+        "related": [
+          "artificial-intelligence",
+          "building-agents-for-finance-and-hr-operations",
+          "natural-language-processing",
+          "python"
+        ],
+        "audience": "Students, business professionals, automation specialists, IT professionals, HR teams and corporate employees."
+      },
+      {
+        "slug": "advanced-excel",
+        "title": "Advanced Excel",
+        "pageTitle": "Advanced Excel for Data Analysis and Reporting",
+        "introduction": "I deliver practical training in Advanced Excel, helping learners organise data, perform complex calculations, automate reporting and generate meaningful business insights through spreadsheet-based analysis.",
+        "focus": [
+          {
+            "title": "Advanced Excel Formulas and Functions",
+            "detail": "Working with IF, SUMIFS, COUNTIFS, XLOOKUP, INDEX, MATCH, nested formulas and logical functions."
+          },
+          {
+            "title": "Data Cleaning and Management",
+            "detail": "Using data validation, conditional formatting, text functions, duplicate removal and structured data management techniques."
+          },
+          {
+            "title": "Lookup and Reference Functions",
+            "detail": "Applying VLOOKUP, HLOOKUP, XLOOKUP, INDEX-MATCH and dynamic reference techniques to retrieve and connect information."
+          },
+          {
+            "title": "Pivot Tables and Data Analysis",
+            "detail": "Creating Pivot Tables, Pivot Charts, interactive reports, slicers and analytical summaries for business datasets."
+          },
+          {
+            "title": "Excel Automation and Dashboards",
+            "detail": "Exploring macros, VBA fundamentals, dashboard creation and automated reporting workflows."
+          }
+        ],
+        "related": [
+          "statistics",
+          "python",
+          "r",
+          "spss"
+        ],
+        "audience": "Students, finance professionals, accountants, business analysts, data analysts and working professionals."
+      },
+      {
+        "slug": "spss",
+        "title": "SPSS",
+        "pageTitle": "Statistical Analysis and Research with SPSS",
+        "introduction": "I provide practical training in SPSS, helping learners perform statistical analysis, interpret research data and generate meaningful insights for academic, business and research applications.",
+        "focus": [
+          {
+            "title": "SPSS Fundamentals and Data Management",
+            "detail": "Understanding the SPSS interface, variable definitions, data entry, importing datasets and organising research data."
+          },
+          {
+            "title": "Descriptive Statistical Analysis",
+            "detail": "Performing frequency analysis, descriptive statistics, cross-tabulation and graphical data representation."
+          },
+          {
+            "title": "Hypothesis Testing",
+            "detail": "Applying independent and paired sample t-tests, chi-square tests, ANOVA and other statistical testing techniques."
+          },
+          {
+            "title": "Correlation and Regression Analysis",
+            "detail": "Analysing relationships between variables using correlation, linear regression and multiple regression techniques."
+          },
+          {
+            "title": "Research Data Interpretation and Reporting",
+            "detail": "Interpreting statistical outputs, understanding significance levels and preparing structured research reports."
+          }
+        ],
+        "related": [
+          "statistics",
+          "r",
+          "advanced-excel",
+          "python"
+        ],
+        "audience": "Research scholars, postgraduate students, academic professionals, business researchers and data analysts."
+      },
+      {
+        "slug": "r",
+        "title": "R",
+        "pageTitle": "Statistical Computing and Data Analytics with R",
+        "introduction": "I deliver training in R programming, helping learners perform statistical computing, data manipulation, visualisation and analytical modelling for research and business applications.",
+        "focus": [
+          {
+            "title": "R Programming Fundamentals",
+            "detail": "Understanding R syntax, variables, data types, operators, control structures, functions and programming fundamentals."
+          },
+          {
+            "title": "Data Manipulation and Processing",
+            "detail": "Working with vectors, matrices, lists, data frames and packages such as dplyr and tidyr to clean and transform datasets."
+          },
+          {
+            "title": "Statistical Analysis",
+            "detail": "Applying descriptive statistics, probability distributions, hypothesis testing, correlation and regression analysis."
+          },
+          {
+            "title": "Data Visualisation",
+            "detail": "Creating meaningful visualisations using ggplot2, including bar charts, histograms, scatter plots and analytical graphics."
+          },
+          {
+            "title": "Statistical Modelling and Applications",
+            "detail": "Developing regression models, performing exploratory data analysis and applying machine learning techniques using R."
+          }
+        ],
+        "related": [
+          "statistics",
+          "spss",
+          "advanced-excel",
+          "python",
+          "machine-learning-algorithms"
+        ],
+        "audience": "Students, researchers, statisticians, data analysts, academic professionals and aspiring data scientists."
+      },
+      {
+        "slug": "python",
+        "title": "Python",
+        "pageTitle": "Python Programming for Data Science and AI",
+        "introduction": "I provide comprehensive Python training, helping learners develop programming fundamentals and apply Python to data analysis, automation, machine learning and artificial intelligence.",
+        "focus": [
+          {
+            "title": "Python Programming Fundamentals",
+            "detail": "Learning variables, data types, operators, conditional statements, loops, functions and core programming concepts."
+          },
+          {
+            "title": "Data Structures and Object-Oriented Programming",
+            "detail": "Understanding lists, tuples, dictionaries, sets, classes, objects, inheritance and reusable programming structures."
+          },
+          {
+            "title": "Data Analysis and Visualisation",
+            "detail": "Using NumPy, Pandas, Matplotlib and Seaborn to process datasets, perform exploratory analysis and create meaningful visualisations."
+          },
+          {
+            "title": "Machine Learning and AI Development",
+            "detail": "Working with Scikit-learn and understanding model development, predictive analytics, classification, regression and clustering."
+          },
+          {
+            "title": "Automation and Real-World Applications",
+            "detail": "Building practical Python applications for data processing, workflow automation, API integration and AI-powered solutions."
+          }
+        ],
+        "related": [
+          "machine-learning-algorithms",
+          "deep-learning",
+          "natural-language-processing",
+          "artificial-intelligence",
+          "statistics",
+          "building-agents-for-finance-and-hr-operations"
+        ],
+        "audience": "Beginners, students, graduates, aspiring programmers, data analysts, data scientists and working professionals."
+      }
     ]
   }
 ] as const;
 
-// Sample statistics: update these with actual workshop numbers.
 export const profileStats = [
   {
     "id": "courses",
@@ -122,162 +647,59 @@ export const profileStats = [
   },
   {
     "id": "workshops",
-    "value": 35,
+    "value": 14,
     "suffix": "+",
-    "label": "Workshops conducted"
+    "label": "Years in academia and academic leadership"
   }
 ] as const;
 
 export const expertiseDetailsContent = {
   "view": "View details",
-  "approach": "Approach",
-  "skills": "Skills and focus areas",
+  "approach": "Focus",
+  "topics": "Topics",
+  "related": "Related topics",
   "audience": "Who it is for",
   "contact": "Get in touch",
-  "close": "Close",
-  "outcomes": "What learners can expect"
+  "back": "Back to expertise",
 };
 
-export const expertiseDetails = [
-  {
-    "overview": "Each lesson is planned around clear learning goals. I introduce one idea at a time, connect it to familiar examples and check understanding before moving on to more advanced topics.",
-    "approach": [
-      {
-        "title": "Plan the lesson",
-        "detail": "Break a broad subject into manageable steps and identify what learners need to know first."
-      },
-      {
-        "title": "Explain with examples",
-        "detail": "Use worked examples, visual explanations and everyday comparisons to make difficult concepts easier to follow."
-      },
-      {
-        "title": "Check understanding",
-        "detail": "Use questions, practice activities and feedback to identify gaps and reinforce learning."
-      }
-    ],
-    "audience": "Students, beginners starting a new subject and learners who want to strengthen their foundations.",
-    "outcomes": [
-      "Clear lesson notes and worked examples",
-      "Practice assessments with feedback",
-      "A structured path from beginner to advanced topics"
-    ]
-  },
-  {
-    "overview": "I turn a subject into a structured video course, from planning the curriculum to recording lessons and preparing supporting study materials.",
-    "approach": [
-      {
-        "title": "Design the curriculum",
-        "detail": "Organise lessons into a logical sequence, with clear objectives and a consistent learning path."
-      },
-      {
-        "title": "Create the lessons",
-        "detail": "Prepare scripts, record explanations and edit videos so learners can focus on the essential ideas."
-      },
-      {
-        "title": "Support continued learning",
-        "detail": "Provide summaries, practice exercises and revision materials that learners can revisit at their own pace."
-      }
-    ],
-    "audience": "Independent learners, online students and anyone who prefers to learn through video.",
-    "outcomes": [
-      "A complete course outline",
-      "Recorded lessons with supporting notes",
-      "Revision exercises for each learning module"
-    ]
-  },
-  {
-    "overview": "Mentoring is tailored to each learner. I help learners set realistic goals, choose a learning plan and work through challenges with regular feedback.",
-    "approach": [
-      {
-        "title": "Understand goals",
-        "detail": "Discuss current knowledge, interests and the outcomes the learner wants to achieve."
-      },
-      {
-        "title": "Build a personal plan",
-        "detail": "Create a step-by-step roadmap with manageable milestones and suitable learning resources."
-      },
-      {
-        "title": "Review progress",
-        "detail": "Meet regularly to answer questions, give constructive feedback and adjust the plan as needed."
-      }
-    ],
-    "audience": "Students and working professionals seeking personalised academic or career guidance.",
-    "outcomes": [
-      "A personalised learning roadmap",
-      "Monthly progress reviews",
-      "Preparation for interviews and career decisions"
-    ]
-  },
-  {
-    "overview": "I adapt my communication to the audience, whether I am leading a workshop, presenting to a group or explaining an idea in a small discussion.",
-    "approach": [
-      {
-        "title": "Know the audience",
-        "detail": "Consider the audience's background and choose language and examples that are relevant to them."
-      },
-      {
-        "title": "Structure the message",
-        "detail": "Organise presentations around a clear main point, supporting examples and a concise conclusion."
-      },
-      {
-        "title": "Encourage participation",
-        "detail": "Invite questions and discussion, and use interactive activities to keep people engaged."
-      }
-    ],
-    "audience": "Workshop participants, students and professionals who want to explain ideas with confidence.",
-    "outcomes": [
-      "Interactive workshops",
-      "Live webinars and question sessions",
-      "Simplified notes for different audiences"
-    ]
-  },
-  {
-    "overview": "I combine classroom observations with learner feedback to understand which teaching methods work best. My research focuses on accessible education, active learning and the use of technology in teaching.",
-    "approach": [
-      {
-        "title": "Define the question",
-        "detail": "Identify a learning challenge through classroom observations and conversations with students."
-      },
-      {
-        "title": "Gather and analyse feedback",
-        "detail": "Review surveys, assessments and participation patterns while respecting learner privacy."
-      },
-      {
-        "title": "Apply the findings",
-        "detail": "Turn the findings into practical changes and review their effect in subsequent lessons."
-      }
-    ],
-    "audience": "Educators, learning organisations and students interested in educational research.",
-    "outcomes": [
-      "Learner feedback reports",
-      "Evidence-informed teaching recommendations",
-      "Research summaries for educators"
-    ]
-  },
-  {
-    "overview": "I design online learning spaces that are easy to navigate and accessible to learners with different needs, combining video, written resources and interactive practice.",
-    "approach": [
-      {
-        "title": "Choose the right tools",
-        "detail": "Select simple platforms that support the learning goals and work across devices."
-      },
-      {
-        "title": "Create interactive resources",
-        "detail": "Develop quizzes, discussion prompts and downloadable materials with captions and clear formatting."
-      },
-      {
-        "title": "Improve through feedback",
-        "detail": "Review learner activity and update resources that need clearer explanations."
-      }
-    ],
-    "audience": "Online learners, educators and organisations developing digital courses.",
-    "outcomes": [
-      "Accessible digital course materials",
-      "Self-paced quizzes and activities",
-      "Collaborative online learning spaces"
-    ]
+export function findExpertiseTopic(slug: string) {
+  for (const area of expertise) {
+    if (area.slug === slug) {
+      return {
+        kind: "area" as const,
+        slug: area.slug,
+        title: area.title,
+        pageTitle: area.title,
+        description: area.description,
+        introduction: area.description,
+        area,
+        skill: null,
+      };
+    }
+    const skill = area.skills.find((item) => item.slug === slug);
+    if (skill) {
+      return {
+        kind: "skill" as const,
+        slug: skill.slug,
+        title: skill.title,
+        pageTitle: skill.pageTitle,
+        description: skill.introduction,
+        introduction: skill.introduction,
+        area,
+        skill,
+      };
+    }
   }
-] as const;
+  return undefined;
+}
+
+export function resolveExpertiseTopics(slugs: readonly string[]) {
+  return slugs.flatMap((slug) => {
+    const topic = findExpertiseTopic(slug);
+    return topic?.kind === "skill" ? [{ slug: topic.slug, title: topic.title }] : [];
+  });
+}
 
 export type CourseVideo = {
   title: string;
@@ -439,57 +861,85 @@ export const courses: Course[] = [
 
 export const achievements = [
   {
-    "year": "2016",
-    "title": "Started a career in education",
-    "detail": "Joined Brightpath Learning Academy as an instructor and developed foundational lessons for a group of 60 students."
+    "year": "Dec 2026 - Present",
+    "title": "Leadership Development Consultant, Freelance",
+    "detail": "Dec 2026 - Present"
   },
   {
-    "year": "2018",
-    "title": "Launched free online courses",
-    "detail": "Published the first complete video course series on YouTube, giving learners free access to lessons and supporting study notes."
+    "year": "Sep 2022 - Present",
+    "title": "Professor of Practice, Data Analytics, Miles Education",
+    "detail": "Sep 2022 - Present"
   },
   {
-    "year": "2020",
-    "title": "Expanded learning through live workshops",
-    "detail": "Organised online workshops and mentoring sessions to help students continue learning remotely and prepare for assessments."
+    "year": "Feb 2021 - Sep 2022",
+    "title": "COO and Senior Academic Advisor, Institute of Artificial Intelligence, Chennai",
+    "detail": "Feb 2021 - Sep 2022"
   },
   {
-    "year": "2023",
-    "title": "Reached 1,000 learners",
-    "detail": "Grew the learning community to more than 1,000 students and professionals through courses, webinars and personal mentoring."
+    "year": "Aug 2020 - Oct 2020",
+    "title": "Academic Associate (part-time), Middlesex University, UK",
+    "detail": "Aug 2020 - Oct 2020"
   },
   {
-    "year": "2025",
-    "title": "Recognised for innovative teaching",
-    "detail": "Received the Brightpath Educator of the Year award for creating accessible lessons and supporting learner progress."
+    "year": "Mar 2018 - Apr 2018",
+    "title": "HR and Operations Intern, Exeter Premedia Services",
+    "detail": "Mar 2018 - Apr 2018"
+  },
+  {
+    "year": "May 2017 - Jun 2017",
+    "title": "HR Intern, Hyundai Motor India",
+    "detail": "May 2017 - Jun 2017"
+  },
+  {
+    "year": "Jul 2010 - Jan 2013",
+    "title": "Assistant Professor, Dhanalakshmi Srinivasan Engineering College",
+    "detail": "Jul 2010 - Jan 2013"
+  },
+  {
+    "year": "Jun 2007 - Jan 2008",
+    "title": "Lecturer, KSR College of Arts and Science",
+    "detail": "Jun 2007 - Jan 2008"
+  },
+  {
+    "year": "Jun 2004 - Apr 2007",
+    "title": "Lecturer, Jairam Arts & Science College",
+    "detail": "Jun 2004 - Apr 2007"
   }
 ] as const;
 
 export const credentials = [
   {
-    "year": "2014",
-    "title": "Bachelor of Science in Computer Science",
-    "detail": "Westbridge University — Graduated with distinction, focusing on programming, mathematics and software development."
+    "kind": "partnership",
+    "year": "24 November 2026 to 23 November 2028",
+    "title": "Authorised Affiliate Partner, British Learning",
+    "detail": "Authorised Affiliate Partner for India and Nepal. I guide students seeking admission to British Learning's online education programmes. Course fees are paid by students directly on the website. Membership No: BL-AFF-084. Validity: 24 November 2026 to 23 November 2028.",
+    "venue": "British Learning",
+    "logoSrc": "/images/logos/british-learning-logo.webp",
+    "logoAlt": "British Learning logo",
+    "linkLabel": "Explore programmes",
+    "linkUrl": "https://www.britishlearning.uk"
   },
   {
-    "year": "2016",
-    "title": "Master of Education",
-    "detail": "Northfield Institute of Education — Specialised in curriculum design, educational psychology and classroom assessment."
+    "kind": "talk",
+    "year": "",
+    "title": "The Metamorphosis of Automation to Artificial Intelligence",
+    "detail": "International Conference, St. Agnes College, Mangaluru",
+    "venue": "St. Agnes College, Mangaluru",
+    "logoSrc": "/images/logos/st-agnes-college-logo.png",
+    "logoAlt": "St. Agnes College, Mangaluru logo",
+    "linkLabel": "",
+    "linkUrl": ""
   },
   {
-    "year": "2019",
-    "title": "Digital Teaching Certificate",
-    "detail": "Online Learning Institute — Completed training in accessible online courses, instructional video and digital assessment."
-  },
-  {
-    "year": "2022",
-    "title": "Professional Mentoring Certificate",
-    "detail": "Learning Leaders Academy — Trained in coaching, career guidance and personalised development planning."
-  },
-  {
-    "year": "2025",
-    "title": "Educator of the Year",
-    "detail": "Brightpath Learning Academy — Recognised for teaching excellence and contributions to the learning community."
+    "kind": "talk",
+    "year": "",
+    "title": "Power Talk on Cloud Computing",
+    "detail": "Gnanam School of Business",
+    "venue": "Gnanam School of Business",
+    "logoSrc": "/images/logos/gnanam-school-of-business-logo.png",
+    "logoAlt": "Gnanam School of Business logo",
+    "linkLabel": "",
+    "linkUrl": ""
   }
 ] as const;
 
@@ -513,11 +963,11 @@ export type ResearchPaper = {
 export const researchContent = {
   "eyebrow": "Research Paper",
   "title": "Research and publications.",
-  "description": "Research work, findings and contributions to education. The publications shown are illustrative demo content.",
+  "description": "I have a research interest in Millennials and Gen Z.",
   "authors": "Author(s)",
   "subject": "Subject area",
   "keywords": "Keywords",
-  "abstract": "Abstract",
+  "abstract": "Citation",
   "publication": "Publication information",
   "status": "Status",
   "journal": "Journal or conference",
@@ -539,83 +989,25 @@ export const researchContent = {
   "empty": "No research papers have been added yet."
 };
 
-// Sample papers: replace with her actual publications and links.
 export const researchPapers: ResearchPaper[] = [
   {
-    "title": "Structured Learning Pathways for Beginners",
-    "authors": "Kiruba Nagini",
-    "subject": "Education",
+    "title": "A Proposal on Developing a 360° Agile Organizational Structure by Superimposing Matrix Organizational Structure with Cross-functional Teams",
+    "authors": "Kiruba Nagini R., S. Uma Devi, Sayed Mohamed",
+    "subject": "Organizational Structure",
     "keywords": [
-      "Structured learning",
-      "Beginners",
-      "Curriculum design"
+      "360° Agile Organizational Structure",
+      "Matrix Organizational Structure",
+      "Cross-functional Teams"
     ],
-    "abstract": "This study examines how a structured sequence of lessons helps beginners develop confidence in unfamiliar subjects. It compares scaffolded lessons with less structured self-study and considers the role of worked examples, practice and timely feedback.",
+    "abstract": "Kiruba Nagini R., S. Uma Devi, Sayed Mohamed. Management and Labour Studies, 45(3), 270-294, 2020.",
     "publication": {
-      "status": "Published (demo)",
-      "journal": "Journal of Learning and Teaching",
-      "year": "2025",
-      "volume": "Vol. 8, Issue 2, pp. 24–36",
-      "doi": "Demo reference: DEMO-EDU-2025-001"
+      "status": "Published",
+      "journal": "Management and Labour Studies",
+      "year": "2020",
+      "volume": "45(3), 270-294",
+      "doi": "10.1177/0258042X20922108"
     },
-    "url": "/papers/sample-paper-1.html"
-  },
-  {
-    "title": "Short Video Lessons and Active Online Learning",
-    "authors": "Kiruba Nagini",
-    "subject": "Online learning",
-    "keywords": [
-      "Video lessons",
-      "Active learning",
-      "Online education"
-    ],
-    "abstract": "This paper explores the relationship between short instructional videos and active participation in online courses. It considers how quizzes, reflection prompts and practical tasks can encourage learners to apply what they watch.",
-    "publication": {
-      "status": "Published (demo)",
-      "journal": "International Conference on Digital Education",
-      "year": "2024",
-      "volume": "Proceedings, pp. 112–120",
-      "doi": "Demo reference: DEMO-EDU-2024-002"
-    },
-    "url": "/papers/sample-paper-2.html"
-  },
-  {
-    "title": "Personalised Mentoring and Learner Progress",
-    "authors": "Kiruba Nagini",
-    "subject": "Mentoring",
-    "keywords": [
-      "Mentoring",
-      "Feedback",
-      "Learning goals"
-    ],
-    "abstract": "This paper investigates how regular mentoring and personalised feedback support students and early-career professionals. It focuses on goal setting, progress reviews and the development of sustainable study habits.",
-    "publication": {
-      "status": "Published (demo)",
-      "journal": "Review of Educational Practice",
-      "year": "2023",
-      "volume": "Vol. 5, Issue 1, pp. 45–57",
-      "doi": "Demo reference: DEMO-EDU-2023-003"
-    },
-    "url": "/papers/sample-paper-3.html"
-  },
-  {
-    "title": "Designing Accessible and Inclusive Digital Classrooms",
-    "authors": "Kiruba Nagini",
-    "subject": "Educational technology",
-    "keywords": [
-      "Accessibility",
-      "Inclusive education",
-      "Digital classrooms"
-    ],
-    "abstract": "This paper examines practical approaches to making digital classrooms accessible to learners with different needs. It discusses captions, readable course materials, mobile access and flexible ways to demonstrate understanding.",
-    "publication": {
-      "status": "Published (demo)",
-      "journal": "Digital Education Quarterly",
-      "year": "2026",
-      "volume": "Vol. 3, Issue 4, pp. 8–19",
-      "doi": "Demo reference: DEMO-EDU-2026-004"
-    },
-    "url": "/papers/sample-paper-4.html"
+    "url": "https://doi.org/10.1177/0258042X20922108"
   }
 ];
 
@@ -703,8 +1095,16 @@ export const bookReviews: BookReview[] = [
 ];
 
 export const sectionContent = {
-  expertise: "The areas I work in every day, and the strengths I bring to every learner.",
-  achievements: "The work I am proud of and the qualifications behind my teaching.",
+  expertiseEyebrow: "Expertise & Training",
+  expertiseTitle: "Expertise & Training Portfolio",
+  expertise: "Academics and People, AI and Analytics, and Tools.",
+  expertiseListLabel: "Expertise topics",
+  achievements: "Over 14 years in academia and academic leadership.",
+  achievementsTitle: "Experience, partnership and talks.",
+  achievementsHeading: "Experience",
+  credentialsHeading: "Partnership and talks",
+  partnershipHeading: "Partnership",
+  talksHeading: "Talks",
 };
 
 export const coursesContent = {
@@ -735,7 +1135,7 @@ export const adminContent = {
   link: "Admin",
   title: "Course administration",
   description: "Add and manage the courses and YouTube videos shown on the portfolio.",
-  metaTitle: "Admin — Kiruba Nagini",
+  metaTitle: "Admin — Kiruba Nagini R",
   login: "Sign in",
   logout: "Sign out",
   setupTitle: "Create admin password",
@@ -1081,120 +1481,191 @@ export const academicValidation = {
   document: "Please upload a valid PDF, DOC or DOCX file.",
 };
 
+export const educationContent = {
+  button: "Education",
+  title: "Education",
+  description: "Academic qualifications, certifications and professional credentials.",
+  close: "Close",
+} as const;
+
+export const education = [
+  {
+    year: "Jan 2024 – Feb 2024",
+    completedYear: "2024",
+    credential: "Certified ESG Professional",
+    institution: "Swiss Learning Exchange",
+    description:
+      "Professional certification in Sustainability and ESG, recognising formal training in environmental, social and governance practice.",
+  },
+  {
+    year: "2019 – May 2027",
+    completedYear: "2027",
+    credential: "Ph.D.",
+    institution: "Department of Management Studies, Pondicherry Central University",
+    description:
+      "Doctoral research on Sustainability and ESG Practices supporting Stakeholders' satisfaction at New Mangalore Port Authority. Related skills include Predictive Modeling and Operations Management.",
+  },
+  {
+    year: "2019",
+    completedYear: "2019",
+    credential: "UGC NET, Management",
+    institution: "National Testing Agency, India",
+    description:
+      "Cleared the University Grants Commission National Eligibility Test in Management.",
+  },
+  {
+    year: "2018",
+    completedYear: "2018",
+    credential: "UGC NET, Labour Laws",
+    institution: "National Testing Agency",
+    description: "Cleared the NTA UGC NET in Labour Laws in December 2018.",
+  },
+  {
+    year: "2016 – 2018",
+    completedYear: "2018",
+    credential: "NLP Masters",
+    institution: "IIPE, Canada",
+    description:
+      "Master's programme in NLP, covering Life Skills Training, Coaching and Counseling.",
+  },
+  {
+    year: "2016 – 2018",
+    completedYear: "2018",
+    credential: "Master of Business Administration",
+    institution: "Pondicherry University",
+    description:
+      "MBA with a focus on Business Administration and Management.",
+  },
+  {
+    year: "2000 – 2003",
+    completedYear: "2003",
+    credential: "Master of Computer Applications",
+    institution: "Pondicherry Engineering College",
+    description:
+      "MCA in Computer Software Technology, completed with a grade of 7.87/10. Skills include SQL.",
+  },
+] as const;
+
 export const aboutContent = {
   "title": "About me",
   "facts": [
     {
       "label": "Location",
-      "value": "Austin, Texas, USA"
+      "value": "Bengaluru, India"
     },
     {
       "label": "Experience",
-      "value": "10+ years, since 2016"
+      "value": "Over 14 years in academia and academic leadership"
     },
     {
-      "label": "Languages",
-      "value": "English, Tamil and Hindi"
-    },
-    {
-      "label": "Teaching format",
-      "value": "Online, classroom and hybrid"
+      "label": "Pronouns",
+      "value": "She/Her"
     }
   ],
-  "statsTitle": "Teaching at a glance",
+  "statsTitle": "At a glance",
   "experienceTitle": "Professional experience",
   "experience": [
     {
-      "period": "2022 – Present",
-      "role": "Lead Educator and Course Creator",
-      "organisation": "Brightpath Learning Academy",
-      "detail": "Leads curriculum development, creates online video courses and mentors a team of instructors."
+      "period": "Dec 2026 - Present",
+      "role": "Leadership Development Consultant",
+      "organisation": "Freelance",
+      "detail": ""
     },
     {
-      "period": "2019 – 2022",
-      "role": "Senior Instructor and Mentor",
-      "organisation": "Northfield Learning Centre",
-      "detail": "Taught intermediate programming and problem-solving courses, and introduced personalised mentoring plans."
+      "period": "Sep 2022 - Present",
+      "role": "Professor of Practice, Data Analytics",
+      "organisation": "Miles Education",
+      "detail": ""
     },
     {
-      "period": "2016 – 2019",
-      "role": "Classroom Instructor",
-      "organisation": "Brightpath Learning Academy",
-      "detail": "Developed beginner lessons, delivered classroom sessions and prepared assessments for new learners."
+      "period": "Feb 2021 - Sep 2022",
+      "role": "COO and Senior Academic Advisor",
+      "organisation": "Institute of Artificial Intelligence, Chennai",
+      "detail": ""
+    },
+    {
+      "period": "Aug 2020 - Oct 2020",
+      "role": "Academic Associate (part-time)",
+      "organisation": "Middlesex University, UK",
+      "detail": ""
+    },
+    {
+      "period": "Mar 2018 - Apr 2018",
+      "role": "HR and Operations Intern",
+      "organisation": "Exeter Premedia Services",
+      "detail": ""
+    },
+    {
+      "period": "May 2017 - Jun 2017",
+      "role": "HR Intern",
+      "organisation": "Hyundai Motor India",
+      "detail": ""
+    },
+    {
+      "period": "Jul 2010 - Jan 2013",
+      "role": "Assistant Professor",
+      "organisation": "Dhanalakshmi Srinivasan Engineering College",
+      "detail": ""
+    },
+    {
+      "period": "Jun 2007 - Jan 2008",
+      "role": "Lecturer",
+      "organisation": "KSR College of Arts and Science",
+      "detail": ""
+    },
+    {
+      "period": "Jun 2004 - Apr 2007",
+      "role": "Lecturer",
+      "organisation": "Jairam Arts & Science College",
+      "detail": ""
     }
   ],
-  "skillsTitle": "Teaching strengths",
-  "skills": [
-    {
-      "label": "Teaching and lesson design",
-      "value": 95
-    },
-    {
-      "label": "Online course creation",
-      "value": 90
-    },
-    {
-      "label": "Mentoring and coaching",
-      "value": 92
-    },
-    {
-      "label": "Public speaking",
-      "value": 85
-    }
-  ]
+  "skillsTitle": "Expertise",
+  "skills": []
 } as const;
 
 export const contactContent = {
   "detailsTitle": "Contact information",
+  "linkedinUrl": "https://www.linkedin.com/in/kirubanagini/",
+  "linkedinLogoLabel": "Kiruba Nagini R on LinkedIn (opens in a new tab)",
   "items": [
     {
-      "id": "email",
-      "label": "Email",
-      "value": "hello@example.com",
-      "href": "mailto:hello@example.com"
+      "id": "mail",
+      "label": "Mail",
+      "value": "kirubanagini@gmail.com",
+      "href": "mailto:kirubanagini@gmail.com",
+      "redirectLabel": "Email Kiruba Nagini R at kirubanagini@gmail.com"
     },
     {
-      "id": "phone",
-      "label": "Phone (demo)",
-      "value": "+1 (202) 555-0147",
-      "href": "tel:+12025550147"
+      "id": "contact",
+      "label": "Contact",
+      "value": "Send a message",
+      "href": "/#contact-form",
+      "redirectLabel": "Open the contact form"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "https://www.linkedin.com/in/kirubanagini/",
+      "href": "https://www.linkedin.com/in/kirubanagini/",
+      "redirectLabel": "Kiruba Nagini R on LinkedIn (opens in a new tab)"
     },
     {
       "id": "location",
       "label": "Location",
-      "value": "Austin, Texas, USA",
-      "href": ""
-    },
-    {
-      "id": "hours",
-      "label": "Availability",
-      "value": "Monday–Friday, 9:00 AM–5:00 PM CT",
-      "href": ""
+      "value": "Bengaluru, India",
+      "href": "",
+      "redirectLabel": "Bengaluru, India"
     }
   ],
   "servicesTitle": "How we can work together",
   "services": [
-    "Course questions and study guidance",
-    "One-to-one mentoring and career planning",
-    "Workshops, guest lectures and collaborations"
+    "Data analytics and artificial intelligence training",
+    "Leadership Development",
+    "Corporate Training"
   ],
-  "response": "Messages are usually answered within two business days.",
+  "response": "",
   "faqTitle": "Frequently asked questions"
 } as const;
 
-export const contactFaqs = [
-  {
-    "question": "Are the courses free?",
-    "answer": "Yes. The courses listed on this portfolio can be watched for free on YouTube."
-  },
-  {
-    "question": "Can beginners join the courses?",
-    "answer": "Yes. Start with the Foundations Course or Python Projects for Beginners if you are new to programming."
-  },
-  {
-    "question": "How can I request mentoring or a workshop?",
-    "answer": "Send a message describing your goals, preferred schedule and the type of session you need."
-  }
-] as const;
-
-export const demoNotice = "Demo website — the profile details, achievements, publications and contact information shown are illustrative." as const;
+export const contactFaqs = [] as const;
